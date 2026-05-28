@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopédia Retro - O Conhecimento Supremo</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET E VARIÁVEIS ANOS 80 --- */
+        :root {
+            --vermelho: #FF0055;
+            --azul: #00F0FF;
+            --amarelo: #FFDE00;
+            --preto: #1A1A1A;
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--preto);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+        }
+
+        /* --- ESTILOS GERAIS DE BOTÃO (CTA) --- */
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--amarelo);
+            color: var(--preto);
+            padding: 18px 36px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: bold;
+            border: 4px solid var(--branco);
+            box-shadow: 8px 8px 0px var(--vermelho);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-cta:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--azul);
+        }
+
+        .btn-cta:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px var(--vermelho);
+        }
+
+        /* --- 1. CABEÇALHO (HERO) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #25103a 25%, transparent 25%) -50px 0,
+                        linear-gradient(225deg, #25103a 25%, transparent 25%) -50px 0,
+                        linear-gradient(315deg, #25103a 25%, transparent 25%),
+                        linear-gradient(45deg, #25103a 25%, transparent 25%);
+            background-size: 100px 100px;
+            background-color: #150527; /* Fundo grade neon/retro */
+            border-bottom: 8px solid var(--azul);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(90deg, var(--vermelho), var(--vermelho) 20px, var(--amarelo) 20px, var(--amarelo) 40px);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--azul);
+            text-shadow: 5px 5px 0px var(--vermelho);
+            line-height: 1.4;
+            margin-bottom: 25px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: var(--branco);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-left: 5px solid var(--amarelo);
+        }
+
+        /* --- 2. SOBRE NÓS --- */
+        .sobre {
+            padding: 100px 20px;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 8px solid var(--amarelo);
+        }
+
+        .sobre-container {
+            max-width: 800px;
+            background-color: var(--preto);
+            padding: 50px;
+            border: 6px solid var(--azul);
+            box-shadow: 15px 15px 0px var(--amarelo);
+        }
+
+        .sobre h2 {
+            font-size: 1.8rem;
+            color: var(--amarelo);
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px var(--vermelho);
+        }
+
+        .sobre p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* --- 3. DESTAQUES / PRODUTOS --- */
+        .produtos {
+            padding: 100px 20px;
+            background-color: #2b2b2b;
+            text-align: center;
+        }
+
+        .produtos h2 {
+            font-size: 1.8rem;
+            color: var(--branco);
+            margin-bottom: 60px;
+            text-shadow: 4px 4px 0px var(--azul);
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+        }
+
+        .card {
+            background-color: var(--preto);
+            border: 4px solid var(--branco);
+            box-shadow: 8px 8px 0px var(--azul);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 8px 8px 0px var(--vermelho);
+        }
+
+        /* Placeholder pixelados/geométricos simulando capas de enciclopédia */
+        .card-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-bottom: 4px solid var(--branco);
+            position: relative;
+        }
+
+        /* Estilização individual dos "cards" simulando anos 80 */
+        .img-1 { background: linear-gradient(45deg, var(--vermelho) 25%, var(--preto) 25%) , linear-gradient(-45deg, var(--vermelho) 25%, var(--preto) 25%); background-size: 20px 20px; }
+        .img-2 { background: repeating-linear-gradient(45deg, var(--azul), var(--azul) 10px, var(--preto) 10px, var(--preto) 20px); }
+        .img-3 { background: radial-gradient(circle, var(--amarelo) 20%, var(--preto) 21%); background-size: 30px 30px; }
+
+        .badge {
+            background-color: var(--preto);
+            padding: 10px;
+            border: 2px solid var(--branco);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            color: var(--branco);
+        }
+
+        .img-1 .badge { color: var(--azul); }
+        .img-2 .badge { color: var(--amarelo); }
+        .img-3 .badge { color: var(--vermelho); }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: var(--amarelo);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #dddddd;
+        }
+
+        /* --- 4. RODAPÉ --- */
+        footer {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 8px solid var(--vermelho);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contato-info {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+            color: var(--azul);
+            margin: 25px 0;
+            line-height: 2;
+        }
+
+        .direitos {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 30px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.6rem; }
+            .hero p { font-size: 1rem; }
+            .sobre-container { padding: 25px; }
+            .sobre h2, .produtos h2 { font-size: 1.3rem; }
+            .btn-cta { width: 100%; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Tudo o que a humanidade sabe. <br>Na sua estante!</h1>
+        <p>A lendária Enciclopédia Barsa Retro edição de colecionador. Sem internet, sem distrações. Apenas o puro conhecimento analógico.</p>
+        <a href="#produtos" class="btn-cta">GARANTIR MINHA COLEÇÃO</a>
+    </header>
+
+    <section class="sobre">
+        <div class="sobre-container">
+            <h2>Preservando o Legado Analógico</h2>
+            <p>Fundada em 1982, nossa missão sempre foi organizar o conhecimento do mundo em volumes físicos impressionantes, capas duras luxuosas e páginas com aquele cheiro inconfundível de sabedoria.</p>
+            <p>Em uma época de feeds infinitos e fake news, nós trazemos de volta a autoridade da pesquisa revisada por especialistas. Conhecimento que não precisa de bateria, wi-fi ou atualizações de termos de uso.</p>
+        </div>
+    </section>
+
+    <section class="produtos" id="produtos">
+        <h2>Escolha seu Portal do Conhecimento</h2>
+        
+        <div class="grid-produtos">
+            
+            <div class="card">
+                <div class="card-img img-1">
+                    <span class="badge">VOL I - XII</span>
+                </div>
+                <div class="card-content">
+                    <h3>Coleção Ciências & Espaço</h3>
+                    <p>Do Big Bang à exploração espacial dos anos 80. Tudo ilustrado com infográficos vetoriais e fotografias históricas vibrantes.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img img-2">
+                    <span class="badge">VOL XIII - XXIV</span>
+                </div>
+                <div class="card-content">
+                    <h3>História da Humanidade</h3>
+                    <p>Grandes civilizações, heróis do passado e as revoluções tecnológicas que moldaram o nosso mundo moderno em detalhes minuciosos.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img img-3">
+                    <span class="badge">COMPLETA</span>
+                </div>
+                <div class="card-content">
+                    <h3>Edição Suprema 1988</h3>
+                    <p>A obra-prima definitiva. Todos os 36 volumes com acabamento em relevo dourado, mapas desdobráveis e um indexador alfabético físico.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="https://wa.me/5500999999999?text=Quero+minha+enciclopedia" target="_blank" class="btn-cta">FALAR COM UM CONSULTOR</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>Dúvidas? Entre em contato com a nossa Central de Vendas Geeks:</p>
+            <div class="contato-info">
+                TEL: 0800-198X-BARSA <br>
+                EMAIL: contato@enciclopediaretro80.com.br <br>
+                AV. DOS BITMAPS, 1985 - SÃO PAULO/SP
+            </div>
+            <p class="direitos">&copy; 2026 Enciclopédia Retro S.A. Todos os direitos reservados de volta para o futuro.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
